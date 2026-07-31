@@ -1,0 +1,6 @@
+# Auto-generated from class folders by prepare_cls.py
+bathsoap
+bottled_water
+can
+cup_noodles
+medicine

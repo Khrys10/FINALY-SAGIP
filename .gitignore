@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+yolo-env/
+
+# Local / generated artifacts
+debug/
+captures/
+timing_probe.jsonl
+poses.json
+dobot/
+
+# Large data assets & model weights (kept locally, not in git)
+datasets/
+test_images/
+models/
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Logs
+*.log
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

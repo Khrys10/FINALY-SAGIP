@@ -1,0 +1,22 @@
+# Ultralytics YOLO dataset config for product identification.
+#
+# The `names` below MUST match the keys in products.py (_BUILTIN), so that
+# detections coming back from detector.py map to the right SKU.
+#
+# Directory layout (relative to this file):
+#   datasets/products/images/{train,val}/*.jpg
+#   datasets/products/labels/{train,val}/*.txt   # one .txt per image
+#
+# Label format per line:
+#   <class_index> <x_center> <y_center> <width> <height>
+# (coordinates normalised 0..1). class_index indexes into `names` below.
+
+path: ./datasets/products
+train: images/train
+val: images/val
+
+names:
+  0: product_placeholder
+  # Add one class per product/SKU you want to identify, e.g.:
+  # 1: nissin_bingo
+  # 2: another_product

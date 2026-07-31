@@ -1,0 +1,14 @@
+{
+  "home": { "x": 200.0, "y": 0.0, "z": 80.0, "r": 0.0 },
+  "pick": { "x": 200.0, "y": 80.0, "z": 40.0, "r": 0.0 },
+  "safe_transit": { "x": 180.0, "y": 40.0, "z": 100.0, "r": 0.0 },
+  "place_good": { "x": 140.0, "y": -120.0, "z": 30.0, "r": 0.0 },
+  "place_expired": { "x": 140.0, "y": 120.0, "z": 30.0, "r": 0.0 },
+  "defaults": {
+    "approach_clearance_mm": 45.0,
+    "convey_speed_pulse": 8000,
+    "scan_settle_s": 0.4,
+    "suck_settle_s": 0.35,
+    "no_date_policy": "expired"
+  }
+}

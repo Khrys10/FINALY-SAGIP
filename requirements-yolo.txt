@@ -1,0 +1,19 @@
+# SEPARATE venv for YOLO product identification.
+# DO NOT install these in the paddle/noavx venv: torch + a newer numpy break the
+# noavx PaddlePaddle build. Create a fresh environment for the YOLO side, e.g.:
+#   python -m venv yolo-env
+#   yolo-env\Scripts\activate            # Windows
+#   pip install -r requirements-yolo.txt
+#
+# No-AVX CPU (e.g. Pentium N4200): PyTorch CPU wheels need AVX/AVX2 and may
+# crash. In that case either run this env on a machine with AVX, or after
+# training export to ONNX and rely on onnxruntime (no torch at runtime):
+#   <yolo-python> -c "from ultralytics import YOLO; YOLO('best.pt').export(format='onnx')"
+
+ultralytics>=8.1.0
+torch>=2.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Optional runtime-only path (lighter, AVX-friendly) if you export to .onnx:
+# onnxruntime>=1.17.0

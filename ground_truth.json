@@ -1,0 +1,259 @@
+{
+  "_meta": {
+    "purpose": "Hand-transcribed expiry dates for test_images/, used by score_experiment.py to measure whether a preprocessing chain actually recovers the date.",
+    "method": "Every image was inspected by eye, zooming and applying CLAHE to the date region where the full frame was not legible (see debug/_gt_probe_*.png).",
+    "legible": "false means a careful human cannot read the date from these pixels at all - motion blur, or embossed metal with no ink. Those images are EXCLUDED from the hit rate, because counting them would measure the impossible and quietly cap every variant's score.",
+    "printed": "What is physically printed, verbatim, including lot/time codes. Kept for reference only.",
+    "date": "The parsed expiry date. score_experiment.py generates the string forms to search for from this, rather than trusting a hand-written list.",
+    "orientation": "Reading direction of the date text in the frame. 'rotated90' means you must turn the image to read it - which matters, because PaddleOCR's recogniser reads left-to-right and ocr.py runs with use_angle_cls=False.",
+    "substrate": "What the date is printed on. Drives how much contrast there is to recover.",
+    "counts": {
+      "total": 30,
+      "legible": 16,
+      "illegible": 14
+    }
+  },
+
+  "images": {
+    "document_6118571463118163576_mp4-7.jpg": {
+      "legible": true,
+      "printed": "EXPIRY DATE: 19MAY2024 AA 13",
+      "date": {"day": 19, "month": 5, "year": 2024},
+      "orientation": "upright",
+      "substrate": "white_label_sticker",
+      "notes": "Video frame, softly blurred, but the label is upright and high contrast."
+    },
+    "document_6118571463118163576_mp4-8.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "white_label_sticker",
+      "notes": "Same pack as mp4-7 but badly motion-blurred; the date is a smear."
+    },
+    "document_6118571463118163580_mp4-10.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "unknown",
+      "substrate": "foil_sachet",
+      "notes": "Heavy motion blur across the whole frame."
+    },
+    "document_6118571463118163582_mp4-6.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "embossed_metal",
+      "notes": "Can base, embossed rather than inked. No tonal difference to threshold."
+    },
+    "document_6118571463118163582_mp4-9.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "embossed_metal",
+      "notes": "Same can as mp4-6, still unreadable."
+    },
+    "document_6118571463118163606_mp4-4.jpg": {
+      "legible": true,
+      "printed": "CONSUME BEFORE DATE 17AUG2024",
+      "date": {"day": 17, "month": 8, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "white_label_sticker",
+      "notes": "Small vertical label on the green edge of the pack."
+    },
+    "document_6292061324100766337_mp4-7.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "embossed_metal",
+      "notes": "Can base, faint inkjet plus glare; not readable by eye."
+    },
+    "document_6292061324100766417_mp4-14.jpg": {
+      "legible": true,
+      "printed": "CONSUME BEFORE DATE: 17JUN2024 0231",
+      "date": {"day": 17, "month": 6, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "white_label_sticker",
+      "notes": "Landscape frame; date runs vertically down the pack edge."
+    },
+    "goodImage1.jpg": {
+      "legible": true,
+      "printed": "EXP:26OCT24 LA1200",
+      "date": {"day": 26, "month": 10, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_plastic",
+      "notes": "The reference image. Baseline OCR reads the BINGO/NISSIN branding and never sees this."
+    },
+    "IMG_20230914_203411.jpg": {
+      "legible": true,
+      "printed": "31AUG2024 3228018 9NA 1",
+      "date": {"day": 31, "month": 8, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_foil",
+      "notes": "Date printed vertically in the seam between the two panels."
+    },
+    "IMG_20230914_203442.jpg": {
+      "legible": true,
+      "printed": "31AUG2024 3228018 9NA 1 23 28",
+      "date": {"day": 31, "month": 8, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_foil",
+      "notes": "Same sachet as 203411, different angle."
+    },
+    "IMG_20230914_203742.jpg": {
+      "legible": true,
+      "printed": "31JUL2024 32040190WA2",
+      "date": {"day": 31, "month": 7, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_foil",
+      "notes": "Bear Brand multipack; date vertical between the panels."
+    },
+    "IMG_20230914_203744.jpg": {
+      "legible": true,
+      "printed": "31JUL2024 32040190WA2 02:4?",
+      "date": {"day": 31, "month": 7, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_foil",
+      "notes": "Same pack as 203742. Trailing time code partly unreadable."
+    },
+    "IMG_20230914_203748.jpg": {
+      "legible": true,
+      "printed": "31JUL2024 32040190WA2",
+      "date": {"day": 31, "month": 7, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_foil",
+      "notes": "Same pack again, heavier glare over the date. Lowest-confidence transcription of the legible set; read partly from its siblings 203742/203744."
+    },
+    "IMG_20230914_204151.jpg": {
+      "legible": false,
+      "printed": "EXP DATE ... AE3 1311",
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_foil",
+      "notes": "An 'EXP DATE' caption is legible but the date itself resolves only to 'AE3 1311', which cannot be parsed to a day/month/year with confidence. Excluded rather than guessed."
+    },
+    "IMG_20230914_204653.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "embossed_metal",
+      "notes": "Century Tuna base; embossed, no ink."
+    },
+    "IMG_20230914_204725.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "embossed_metal",
+      "notes": "Same product, faint dark inkjet in shadow. Not readable."
+    },
+    "photo_6109439169102199165_y.jpg": {
+      "legible": true,
+      "printed": "EXP: 05JUL2025 20940744",
+      "date": {"day": 5, "month": 7, "year": 2025},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_metal",
+      "notes": "555 Sardines can base; dot-matrix ink on brushed metal."
+    },
+    "photo_6114093964463290996_y.jpg": {
+      "legible": true,
+      "printed": "Consume Before: 24APR24 44",
+      "date": {"day": 24, "month": 4, "year": 2024},
+      "orientation": "upright",
+      "substrate": "white_label_sticker",
+      "notes": "Easiest case in the set: upright, high contrast, reasonably large."
+    },
+    "photo_6114093964463291001_y.jpg": {
+      "legible": true,
+      "printed": "Consume Before: 24APR24 44",
+      "date": {"day": 24, "month": 4, "year": 2024},
+      "orientation": "upright",
+      "substrate": "white_label_sticker",
+      "notes": "Same pack as 290996, slightly dimmer."
+    },
+    "photo_6114093964463291003_y.jpg": {
+      "legible": true,
+      "printed": "24APR24 44",
+      "date": {"day": 24, "month": 4, "year": 2024},
+      "orientation": "rotated90",
+      "substrate": "white_label_sticker",
+      "notes": "Same pack held sideways, so the same date is now small and rotated - a useful controlled comparison against 290996."
+    },
+    "photo_6292061324557007489_y.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_plastic",
+      "notes": "Cobra bottle; date is printed on the shoulder and seen through amber liquid."
+    },
+    "photo_6292061324557007498_y.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "unknown",
+      "substrate": "inkjet_on_plastic",
+      "notes": "Vita Boost bottle; no date visible from this side at all."
+    },
+    "photo_6292061324557007759_y.jpg": {
+      "legible": false,
+      "printed": "Consume Before: 17 ??? 24 47",
+      "date": null,
+      "orientation": "upright",
+      "substrate": "white_label_sticker",
+      "notes": "A barcode sticker covers the month. Day and year readable, month is not, so the date cannot be scored."
+    },
+    "video6082316566135835888_mp4-18.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "embossed_metal",
+      "notes": "Blurred video frame of a can base."
+    },
+    "video6325687211471670734_mp4-58.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_metal",
+      "notes": "Del Monte can base at an oblique angle; ink is present but too faint here. Its siblings 59/62/63 show the same date legibly."
+    },
+    "video6325687211471670734_mp4-59.jpg": {
+      "legible": true,
+      "printed": "ED:01Feb25 15:22 323TYYK IL3122",
+      "date": {"day": 1, "month": 2, "year": 2025},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_metal",
+      "notes": "Mixed-case month, which is unusual in this set and worth watching in the OCR output."
+    },
+    "video6325687211471670734_mp4-60.jpg": {
+      "legible": false,
+      "printed": null,
+      "date": null,
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_metal",
+      "notes": "Same can, angled away; the code is visible as marks but not resolvable."
+    },
+    "video6325687211471670734_mp4-62.jpg": {
+      "legible": true,
+      "printed": "ED:01Feb25 15:22 323TYYK IL3122",
+      "date": {"day": 1, "month": 2, "year": 2025},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_metal",
+      "notes": "Clearest of the Del Monte frames."
+    },
+    "video6325687211471670734_mp4-63.jpg": {
+      "legible": true,
+      "printed": "ED:01Feb25 15:22 323TYYK IL3122",
+      "date": {"day": 1, "month": 2, "year": 2025},
+      "orientation": "rotated90",
+      "substrate": "inkjet_on_metal",
+      "notes": "Same as mp4-62, marginally more oblique."
+    }
+  }
+}
